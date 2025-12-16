@@ -1,0 +1,33 @@
+name: Commit Logger
+
+on:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: write
+
+jobs:
+  log-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Append commit info to log
+        run: |
+          ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          sha="${{ github.sha }}"
+          author_name="${{ github.event.head_commit.author.name }}"
+          author_email="${{ github.event.head_commit.author.email }}"
+          message="${{ github.event.head_commit.message }}"
+          printf "%s | %s | %s <%s> | %s\n" "$ts" "$sha" "$author_name" "$author_email" "$message" >> commit-log.txt
+
+      - name: Auto-commit updated log
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: log commit ${{ github.sha }}"
+          file_pattern: commit-log.txt
