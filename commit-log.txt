@@ -1,0 +1,3 @@
+2025-12-16T16:00:03Z | 154275419ee32bc58c90a3e676f740c16b99aa6a | Rares Miculescu <58385179+rares-miculescu@users.noreply.github.com> | Add workflow functionality
+
+Gets commits in one file
